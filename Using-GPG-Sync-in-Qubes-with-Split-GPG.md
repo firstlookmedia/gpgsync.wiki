@@ -24,6 +24,7 @@ In your `email` AppVM, create a script that exports all of your public keys to a
 
 ```sh
 #!/bin/bash
+export QUBES_GPG_DOMAIN=$(/usr/bin/cat /rw/config/gpg-split-domain)
 PUBKEYS=/tmp/pubkeys.asc
 /usr/bin/gpg2 --armor --export > $PUBKEYS
 /usr/bin/xterm -display :0 -e "/usr/bin/qubes-gpg-import-key $PUBKEYS; sleep 10"
@@ -44,13 +45,13 @@ sudo chmod +x /usr/local/bin/gpgsync-copy-to-gpgvm.sh
 
 Also, make sure that you have a file called `/rw/config/gpg-split-domain` that contains the name of your GPG VM in it (such as `gpgvm`). This is described in the official Qubes Split GPG documentation.
 
-Now, create the cron job. As your normal user, right:
+Now, create the cron job. As your normal user, run:
 
 ```sh
 crontab -e
 ```
 
-In the editor, add the cron job. In this case, the script is scheduled to run twice a day, at 10am and at 5pm. Adjust it to whatever times you'd like it to run, and then save the file.
+In the editor, add the following line, and then save and quit. (In this case, the script is scheduled to run twice a day, at 10am and at 5pm. Adjust it to whatever times you'd like it to run.)
 
 ```
 00 10,17 * * * /usr/local/bin/gpgsync-copy-to-gpgvm.sh

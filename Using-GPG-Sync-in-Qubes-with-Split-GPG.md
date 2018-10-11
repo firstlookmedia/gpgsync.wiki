@@ -2,7 +2,7 @@ If you're a [Qubes](https://www.qubes-os.org/) user and also a PGP user, chances
 
 One way to make GPG Sync work in your environment is to run it in an AppVM that does have internet access, and set up a scheduled script to regularly copy your public keys into your vault GPG AppVM. These instructions assume that the VM you'd like to run GPG Sync in is called `email` (this can be the same VM you use an email client like Thunderbird in), and your GPG VM is called `gpgvm`. If your VMs have different names, make sure to use those instead.
 
-### Enable `crond` in your `email` AppVM
+### Enable `crond` service in your `email` AppVM
 
 Open Qubes Settings for your `email` AppVM, switch to the Services tab, select `crond` from the dropdown and click the "+". Click Ok. This will make the `crond` service automatically start every time you reboot. When you're done, reboot your `email` VM and you should now be able to make cron jobs.
 
@@ -56,3 +56,5 @@ In the editor, add the following line, and then save and quit. (In this case, th
 ```
 00 10,17 * * * /usr/local/bin/gpgsync-copy-to-gpgvm.sh
 ```
+
+Now, public keys you get through GPG Sync will automatically end up in your GPG VM.

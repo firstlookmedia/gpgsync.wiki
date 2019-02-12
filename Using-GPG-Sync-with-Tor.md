@@ -1,4 +1,4 @@
-It's simple to configure GPG Sync to download the fingerprints URL and refresh public keys from key servers using the Tor network. First, you need to install a system Tor on your computer.
+It's simple to configure GPG Sync to download the keylists address and refresh public keys from key servers using the Tor network. First, you need to install a system Tor on your computer.
 
 * **Mac OS X:** The easiest way to install Tor and have it always run in the background in OS X is by using [Homebrew](http://brew.sh/). Install it if you don't already have it. Then install Tor and configure it to run in the background by typing this into your terminal:
 

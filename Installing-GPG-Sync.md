@@ -26,6 +26,10 @@ curl -L https://packagecloud.io/firstlookmedia/code/gpgkey | sudo apt-key add -
 
 Add the repository, depending on your operating system:
 
+- Ubuntu 18.04 (bionic)
+  ```
+  echo "deb https://packagecloud.io/firstlookmedia/code/ubuntu/ bionic main" | sudo tee -a /etc/apt/sources.list.d/firstlookmedia_code.list
+  ```
 - Ubuntu 19.04 (disco)
   ```
   echo "deb https://packagecloud.io/firstlookmedia/code/ubuntu/ disco main" | sudo tee -a /etc/apt/sources.list.d/firstlookmedia_code.list

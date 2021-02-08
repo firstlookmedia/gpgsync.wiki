@@ -1,4 +1,4 @@
-![GPG Sync](https://github.com/firstlookmedia/gpgsync/blob/master/logo/logo.png)
+![GPG Sync](https://github.com/firstlookmedia/gpgsync/blob/develop/logo/logo.png)
 
 GPG Sync works like this:
 
